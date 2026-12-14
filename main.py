@@ -10,9 +10,9 @@ import vector
 #URL is obtained via DOI:
 
 # cernopendata-client get-file-locations --doi insertdoi --protocol xrootdl
-#75579 10.7483/OPENDATA.CMS.DXGP.LYO9
+#75579 10.7483/OPENDATA.CMS.DXGP.LYO9 zzto4l
 
-#37720 10.7483/OPENDATA.CMS.KW1G.2Z6J
+#37720 10.7483/OPENDATA.CMS.KW1G.2Z6J Main
 # cernopendata-client get-file-locations --doi #37720 10.7483/OPENDATA.CMS.KW1G.2Z6J --protocol xrootdl
 
 # Creating data structures
