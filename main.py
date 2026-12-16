@@ -1,8 +1,5 @@
-import uproot
 import awkward as ak
 import matplotlib.pyplot as plt
-import numpy as np
-import mplhep as hep
 import vector
 
 # Loading files
@@ -15,24 +12,24 @@ import vector
 #37720 10.7483/OPENDATA.CMS.KW1G.2Z6J Main
 # cernopendata-client get-file-locations --doi #37720 10.7483/OPENDATA.CMS.KW1G.2Z6J --protocol xrootdl
 
-def branch_select(file, lep_type):
+def branch_select(file, lep_type): # Function defined for easily creating branches
     properties = ["pt", "eta", "phi", "mass", "charge"]
     concat = [f"{lep_type}_{i}" for i in properties]
     return file["Events;1"].arrays(concat, library = "ak")
 
 
 
-def kinematics(branch, lep_type):
+def kinematics(branch, lep_type): # Kinematic cuts
     return branch[(abs(branch[f"{lep_type}_eta"]) < 2.4) & (branch[f"{lep_type}_pt"] > 5)]
 
 
 
-def lepton_types(branch, lep_type, n):
+def lepton_types(branch, lep_type, n): # Filters specific lepton requirements
     return (ak.num(branch[f"{lep_type}_pt"]) == n) & (ak.sum(branch[f"{lep_type}_charge"], axis=1) == 0)
 
 
 
-def vector_computer(branch, lep_type):
+def vector_computer(branch, lep_type): # Computes invariant mass
     zipped_lepton = vector.zip({
         "pt": branch[f"{lep_type}_pt"],
         "eta": branch[f"{lep_type}_eta"],

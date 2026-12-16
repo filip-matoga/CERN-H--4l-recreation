@@ -1,8 +1,5 @@
 import uproot
 import awkward as ak
-import matplotlib.pyplot as plt
-import numpy as np
-import mplhep as hep
 import vector
 from main import branch_select, kinematics, lepton_types, vector_computer
 
@@ -11,23 +8,20 @@ from main import branch_select, kinematics, lepton_types, vector_computer
 # file is loaded and tree is created
 
 background_file = uproot.open("root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/ZZto4L_EWK_PolarizedZ0Z0_TuneCP5_13TeV-madgraph-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v2/2550000/26A3DE6B-7295-F241-A2A7-54C94DCD1926.root")
-
 tree = background_file["Events;1"]
 
 #creating branches corresponding to lepton combinations
 
 electrons = branch_select(background_file, "Electron")
+muons = branch_select(background_file, "Muon") # Branches are loaded to be analysed
 
-muons = branch_select(background_file, "Muon")
-
-gen_weight = tree.arrays(["Generator_weight"], library="ak")
+gen_weight = tree.arrays(["Generator_weight"], library="ak") # Respective event weights are loaded
 
 filt_elec = kinematics(electrons, "Electron")
-
 filt_muon = kinematics(muons, "Muon")
 
 elec_mask = lepton_types(filt_elec, "Electron", 4)
-muon_mask = lepton_types(filt_muon, "Muon", 4)
+muon_mask = lepton_types(filt_muon, "Muon", 4) 
 
 muonelec_mask = (
     lepton_types(filt_elec, "Electron", 2) & lepton_types(filt_muon, "Muon", 2)
@@ -37,16 +31,16 @@ good_elec = filt_elec[elec_mask]
 good_muons = filt_muon[muon_mask]
 
 good_muonelectron_e = filt_elec[muonelec_mask]
-good_muonelectron_m = filt_muon[muonelec_mask]
+good_muonelectron_m = filt_muon[muonelec_mask] # Masks are constructed and applied
 
 
 electrons_mass = vector_computer(good_elec, "Electron")
-muons_mass = vector_computer(good_muons, "Muon")
+muons_mass = vector_computer(good_muons, "Muon") # Invariant mass is computed
 
 
 
 
-muonelectron_p = vector.zip({
+muonelectron_p = vector.zip({ # As two separate data types are used, the vector_computer function can't be used
     "pt": ak.concatenate([
         good_muonelectron_m["Muon_pt"],
         good_muonelectron_e["Electron_pt"]
@@ -76,8 +70,7 @@ muon_electron_mass = (
 ).mass
 
 
-
-lepton_mass = ak.concatenate([
+lepton_mass = ak.concatenate([ # Masses are computed 
     electrons_mass,
     muons_mass,
     muon_electron_mass
@@ -91,7 +84,7 @@ muonelec_weights = gen_weight[muonelec_mask]
 
 
 
-lepton_weights = ak.concatenate([
+lepton_weights = ak.concatenate([ # Weights are computed
     elec_weights,
     muon_weights,
     muonelec_weights
