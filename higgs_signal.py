@@ -20,9 +20,7 @@ filt_muon = kinematics(muons, "Muon")
 elec_mask = lepton_types(filt_elec, "Electron", 4)
 muon_mask = lepton_types(filt_muon, "Muon", 4)
 
-muonelec_mask = (
-    lepton_types(filt_elec, "Electron", 2) & lepton_types(filt_muon, "Muon", 2)
-)
+muonelec_mask = (lepton_types(filt_elec, "Electron", 2) & lepton_types(filt_muon, "Muon", 2))
 
 good_elec = filt_elec[elec_mask]
 good_muons = filt_muon[muon_mask]
@@ -61,10 +59,7 @@ muonelectron_p = vector.zip({
 
 
 
-muon_electron_mass = (
-    muonelectron_p[:,0] + muonelectron_p[:,1]
-    + muonelectron_p[:,2] + muonelectron_p[:,3]
-).mass
+muon_electron_mass = (muonelectron_p[:,0] + muonelectron_p[:,1] + muonelectron_p[:,2] + muonelectron_p[:,3]).mass
 
 
 
